@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="pastelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E1D7"/>
+      <stop offset="100%" stop-color="#EDAFB8"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#pastelBg)"/>
+  <!-- Soft Inner Halo -->
+  <rect x="64" y="64" width="384" height="384" rx="76" fill="#FFFFFF" fill-opacity="0.32"/>
+  <!-- Notebook Card -->
+  <rect x="96" y="102" width="320" height="316" rx="44" fill="#FFFFFF"/>
+  <!-- Top Pastel Strip -->
+  <path d="M96 146 C96 121 116 102 140 102 L372 102 C396 102 416 121 416 146 L416 174 L96 174 Z" fill="#F7E1D7"/>
+  <!-- Cute Rounded Binder Rings -->
+  <rect x="160" y="76" width="28" height="54" rx="14" fill="#4A5759"/>
+  <rect x="324" y="76" width="28" height="54" rx="14" fill="#4A5759"/>
+  <!-- Title -->
+  <text x="256" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#4A5759" text-anchor="middle" letter-spacing="1.5">DİDE SARE</text>
+  <!-- Row 1 -->
+  <rect x="132" y="204" width="38" height="38" rx="12" fill="#B0C4B1"/>
+  <path d="M143 223 L150 230 L162 215" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="188" y="214" width="184" height="18" rx="9" fill="#4A5759" fill-opacity="0.82"/>
+  <!-- Row 2 -->
+  <rect x="132" y="264" width="38" height="38" rx="12" fill="#B0C4B1"/>
+  <path d="M143 283 L150 290 L162 275" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="188" y="274" width="144" height="18" rx="9" fill="#4A5759" fill-opacity="0.45"/>
+  <!-- Row 3 -->
+  <rect x="132" y="324" width="38" height="38" rx="12" fill="#F7E1D7" stroke="#EDAFB8" stroke-width="4"/>
+  <rect x="188" y="334" width="160" height="18" rx="9" fill="#DEDBD2"/>
+  <!-- Floating Sage Check Badge -->
+  <circle cx="382" cy="382" r="46" fill="#4A5759"/>
+  <circle cx="382" cy="382" r="38" fill="#B0C4B1"/>
+  <path d="M366 382 L377 393 L400 369" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

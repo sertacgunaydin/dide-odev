@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EDAFB8" id="metaThemeColor" />
+  <meta name="description" content="Dide Sare haftalık ödev, okul çantası kontrolü ve akşam rutin takip uygulaması." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dide Ödev" />
+
+  <title>Dide Sare Ödev ve Rutin Takip</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-role="student">
+  <div class="app-shell">
+    <!-- ÜST BAR -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="Logo" class="brand-logo" width="38" height="38" />
+          <div class="brand-text">
+            <h1 class="brand-title">Dide Sare</h1>
+            <div class="sync-status" id="syncStatusBadge" title="Senkronizasyon durumu">
+              <span class="sync-dot" id="syncDot"></span>
+              <span id="syncStatusText">Bağlanıyor...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="family-code-btn" id="openFamilyCodeBtn" aria-label="Aile Kodu Değiştir">
+            <span class="family-code-label">Oda</span>
+            <strong id="familyCodeDisplay">2026</strong>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn hidden" id="openReportHeaderBtn" title="Veli Raporu Al" aria-label="Haftalık Rapor">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn hidden" id="installPwaBtn" title="Uygulamayı Ana Ekrana Yükle" aria-label="Uygulamayı Yükle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="openSettingsBtn" title="Ayarlar ve Ders Kaynakları" aria-label="Ayarlar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROL GEÇİŞ TOGGLE -->
+      <div class="role-switcher" role="tablist" aria-label="Kullanıcı Modu">
+        <button type="button" class="role-tab active" id="studentRoleBtn" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path>
+          </svg>
+          <span>Öğrenci (Dide Sare)</span>
+        </button>
+        <button type="button" class="role-tab" id="parentRoleBtn" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Veli Kontrol (Sertaç)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="main-content">
+      <!-- HAFTALIK TAKVİM KARTI (Pzt - Cum + Tek Hafta Sonu) -->
+      <section class="calendar-card" aria-label="Haftalık Takvim">
+        <div class="calendar-nav">
+          <button type="button" class="nav-arrow-btn" id="prevWeekBtn" aria-label="Önceki Hafta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="calendar-range-wrap">
+            <span class="calendar-range-label" id="weekRangeLabel">Hafta Yükleniyor...</span>
+            <button type="button" class="today-pill-btn" id="goTodayBtn">Bugüne Dön</button>
+          </div>
+
+          <button type="button" class="nav-arrow-btn" id="nextWeekBtn" aria-label="Sonraki Hafta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="week-grid" id="weekGrid" role="grid" aria-label="Haftanın Günleri">
+          <!-- JS tarafından 6 sütun (Pzt, Sal, Çar, Per, Cum, H.Sonu) doldurulacak -->
+        </div>
+
+        <div class="calendar-legend">
+          <span class="legend-item"><i class="dot dot-pending"></i>Bekleyen</span>
+          <span class="legend-item"><i class="dot dot-done"></i>Onay Bekliyor</span>
+          <span class="legend-item"><i class="dot dot-approved"></i>Veli Onaylı</span>
+          <span class="legend-item"><i class="dot dot-bag-warn"></i>Çanta Eksik</span>
+        </div>
+      </section>
+
+      <!-- SEÇİLİ GÜN ÖZET BANDI -->
+      <section class="selected-day-bar" aria-label="Seçili Gün Özeti">
+        <div class="selected-day-info">
+          <div class="selected-day-title-row">
+            <h2 id="selectedDayTitle">Bugün</h2>
+            <span class="day-tag hidden" id="selectedDayTag"></span>
+          </div>
+          <div class="day-metrics" id="dayMetrics">
+            <span class="metric-chip" id="metricHw">Ödev: 0/0</span>
+            <span class="metric-chip" id="metricBag">Çanta: 0/0</span>
+            <span class="metric-chip" id="metricRoutine">Rutin: 0/0</span>
+          </div>
+        </div>
+        <button type="button" class="btn-primary add-hw-inline-btn" id="openAddHwBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Yeni Ödev</span>
+        </button>
+      </section>
+
+      <!-- VELİ MODU BİLGİ ŞERİDİ -->
+      <div class="parent-banner hidden" id="parentBanner">
+        <div class="parent-banner-text">
+          <strong>Veli Kontrol Modu Aktif</strong>
+          <span>Ödevleri onaylayabilir, not yazabilir ve haftalık/günlük rapor alabilirsiniz.</span>
+        </div>
+        <div class="parent-banner-actions">
+          <button type="button" class="btn-report-sm" id="openReportBannerBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Rapor Al</span>
+          </button>
+          <button type="button" class="btn-ghost-sm" id="exitParentModeBtn">Çık</button>
+        </div>
+      </div>
+
+      <!-- AKORDİYON BÖLÜM 1: GÜNÜN ÖDEVLERİ (BAŞLANGIÇTA KAPALI) -->
+      <section class="accordion-section" id="hwAccordionSection" aria-label="Günün Ödevleri">
+        <button type="button" class="accordion-section-trigger" data-toggle-section="hwAccordionSection" aria-expanded="false">
+          <span class="accordion-title-group">
+            <span class="section-icon-bubble">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </span>
+            <span class="section-title-text">Günün Ödevleri</span>
+          </span>
+          <span class="accordion-right-group">
+            <span class="section-count-pill" id="hwCountLabel">0 ödev</span>
+            <span class="chevron-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <div class="accordion-section-body">
+          <div class="homework-list" id="homeworkList">
+            <!-- JS ile akordiyon ödev kartları doldurulacak -->
+          </div>
+        </div>
+      </section>
+
+      <!-- AKORDİYON BÖLÜM 2: GÜNLÜK AKŞAM RUTİNLERİ (BAŞLANGIÇTA KAPALI) -->
+      <section class="accordion-section" id="routineAccordionSection" aria-label="Günlük Akşam Rutinleri">
+        <button type="button" class="accordion-section-trigger" data-toggle-section="routineAccordionSection" aria-expanded="false">
+          <span class="accordion-title-group">
+            <span class="section-icon-bubble sage">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+            <span class="section-title-text">Akşam Rutinleri</span>
+          </span>
+          <span class="accordion-right-group">
+            <span class="section-count-pill" id="routineProgressLabel">0 / 6</span>
+            <span class="chevron-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <div class="accordion-section-body">
+          <div class="routine-toolbar">
+            <div class="progress-track">
+              <div class="progress-fill" id="routineProgressBar" style="width: 0%;"></div>
+            </div>
+            <button type="button" class="text-action-btn hidden" id="manageRoutinesShortcutBtn">Düzenle</button>
+          </div>
+          <div class="routine-list" id="routineList">
+            <!-- JS tarafından doldurulacak -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SABİT YÜZEN ÖDEV EKLE BUTONU -->
+    <button type="button" class="fab-btn" id="fabAddHwBtn" aria-label="Yeni Ödev Ekle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      <span>Ödev Ekle</span>
+    </button>
+  </div>
+
+  <!-- MODAL: YENİ ÖDEV / ÖDEV DÜZENLE -->
+  <div class="modal-backdrop hidden" id="homeworkModal" role="dialog" aria-modal="true" aria-labelledby="hwModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="hwModalTitle">Yeni Ödev Ekle</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="homeworkModal" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="homeworkForm" class="modal-body" autocomplete="off">
+        <input type="hidden" id="hwEditId" value="" />
+
+        <!-- 1. Hedef Gün (Hafta sonu tek slot, en fazla 1 hafta ileri) -->
+        <div class="form-group">
+          <div class="label-row">
+            <label class="form-label">1. Hedef Gün</label>
+            <span class="label-hint">En fazla 1 hafta ileri</span>
+          </div>
+          <div class="quick-date-actions">
+            <button type="button" class="quick-date-btn" id="quickTodayBtn">Bugün</button>
+            <button type="button" class="quick-date-btn" id="quickTomorrowBtn">Yarın</button>
+          </div>
+          <div class="date-chip-strip" id="targetDateStrip">
+            <!-- JS ile oluşturulur -->
+          </div>
+          <input type="hidden" id="hwDateInput" required />
+        </div>
+
+        <!-- 2. Ders Seçimi -->
+        <div class="form-group">
+          <div class="label-row">
+            <label class="form-label">2. Ders Seçimi</label>
+            <button type="button" class="inline-link-btn" id="openCatalogFromFormBtn">+ Ders / Kaynak Yönet</button>
+          </div>
+          <div class="subject-chips" id="subjectChips">
+            <!-- JS ile oluşturulur -->
+          </div>
+          <input type="hidden" id="hwSubjectInput" required />
+        </div>
+
+        <!-- 3. Derse Göre Açılır Kaynak Menüsü + Manuel Giriş -->
+        <div class="form-group">
+          <div class="label-row">
+            <label class="form-label" for="hwResourceSelect">3. Kitap / Kaynak Seçimi</label>
+            <span class="label-hint" id="selectedSubjectResourceLabel">Matematik kaynakları</span>
+          </div>
+          <div class="resource-picker-box">
+            <select id="hwResourceSelect" class="form-select" aria-label="Derse ait kaynak seçin">
+              <!-- JS ile seçili derse ait kaynaklar yüklenir -->
+            </select>
+            <input
+              type="text"
+              id="hwBookInput"
+              class="form-input hidden"
+              placeholder="Yeni kitap / kaynak adını yazın..."
+            />
+            <span class="resource-helper-note">Yeni bir kaynak yazarsanız bu dersin listesine otomatik eklenir.</span>
+          </div>
+        </div>
+
+        <!-- 4. Sayfa / Konu Bilgisi -->
+        <div class="form-group">
+          <label class="form-label" for="hwDetailsInput">4. Sayfa / Konu Bilgisi</label>
+          <input
+            type="text"
+            id="hwDetailsInput"
+            class="form-input"
+            placeholder="Örn: s. 45-48 arası testler"
+            required
+          />
+        </div>
+
+        <!-- 5. Okul Çıkışı Çanta Kontrolü -->
+        <div class="form-group">
+          <label class="form-label">5. Okul Çıkışı Çanta Kontrolü</label>
+          <label class="bag-check-box" id="bagCheckBoxLabel" for="hwInBagInput">
+            <input type="checkbox" id="hwInBagInput" />
+            <span class="bag-check-visual">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="bag-check-content">
+              <strong>Bu kitabını/defterini çantama koydum</strong>
+              <span class="bag-status-pill" id="bagStatusPreview">Çantada Değil</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="homeworkModal">Vazgeç</button>
+          <button type="submit" class="btn-primary" id="hwSubmitBtn">Ödevi Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VELİ PIN GİRİŞİ -->
+  <div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-sheet modal-sm">
+      <div class="modal-header">
+        <h3 id="pinModalTitle">Veli Kontrol PIN</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="pinModal" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body pin-modal-body">
+        <p class="pin-subtitle">Veli Kontrol Modu (Sertaç) için 4 haneli PIN kodunu girin.</p>
+        <div class="pin-dots" id="pinDots">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <p class="pin-error hidden" id="pinErrorMsg">PIN kodu hatalı, tekrar deneyin.</p>
+
+        <div class="pin-keypad" id="pinKeypad">
+          <button type="button" class="pin-key" data-digit="1">1</button>
+          <button type="button" class="pin-key" data-digit="2">2</button>
+          <button type="button" class="pin-key" data-digit="3">3</button>
+          <button type="button" class="pin-key" data-digit="4">4</button>
+          <button type="button" class="pin-key" data-digit="5">5</button>
+          <button type="button" class="pin-key" data-digit="6">6</button>
+          <button type="button" class="pin-key" data-digit="7">7</button>
+          <button type="button" class="pin-key" data-digit="8">8</button>
+          <button type="button" class="pin-key" data-digit="9">9</button>
+          <button type="button" class="pin-key pin-key-muted" data-action="clear">Temizle</button>
+          <button type="button" class="pin-key" data-digit="0">0</button>
+          <button type="button" class="pin-key pin-key-muted" data-action="back" aria-label="Sil">⌫</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AYARLAR (EN ÜSTTEN AÇILAN AKORDİYON PANELLER) -->
+  <div class="modal-backdrop modal-top hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">Ayarlar ve Ders Kaynakları</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="settingsModal" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body settings-body">
+        <!-- AKORDİYON 1: DERSLER VE DERS KAYNAKLARI -->
+        <div class="settings-accordion is-open" id="accSubjectsCatalog">
+          <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="accSubjectsCatalog">
+            <span>Dersler ve Ders Kaynakları</span>
+            <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="settings-acc-body">
+            <p class="settings-desc">Her ders için kitap/kaynak tanımlayın veya yeni ders ekleyin. Ödev eklerken dersi seçtiğinizde o derse ait kaynaklar açılır menüde otomatik çıkar.</p>
+
+            <!-- Derse Göre Kaynak Ekleme -->
+            <div class="settings-subblock">
+              <h5 class="settings-subblock-title">1. Derse Kaynak Ekle / Düzenle</h5>
+              <select id="manageResourceSubjectSelect" class="form-select" aria-label="Kaynak eklenecek dersi seçin"></select>
+              <div class="inline-form-row">
+                <input type="text" id="newResourceNameInput" class="form-input" maxlength="60" placeholder="Örn: Hız Yayınları Soru Bankası..." />
+                <button type="button" class="btn-primary" id="addResourceToSubjectBtn">Ekle</button>
+              </div>
+              <div class="tag-manage-list" id="subjectResourcesList">
+                <!-- Seçili dersin kaynak etiketleri -->
+              </div>
+            </div>
+
+            <!-- Yeni Ders Ekleme -->
+            <div class="settings-subblock">
+              <h5 class="settings-subblock-title">2. Ders Listesini Yönet</h5>
+              <div class="inline-form-row">
+                <input type="text" id="newSubjectNameInput" class="form-input" maxlength="32" placeholder="Yeni ders adı (Örn: Bilişim, Müzik)..." />
+                <button type="button" class="btn-primary" id="addNewSubjectBtn">Ders Ekle</button>
+              </div>
+              <div class="tag-manage-list" id="manageSubjectsList">
+                <!-- Ders etiketleri -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AKORDİYON 2: ORTAK ODA / AİLE KODU -->
+        <div class="settings-accordion" id="accFamilyCode">
+          <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="accFamilyCode">
+            <span>Ortak Oda / Aile Kodu</span>
+            <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="settings-acc-body">
+            <p class="settings-desc">İki telefonun aynı ödev ve rutinleri anlık görmesi için aynı Aile Kodunu girin.</p>
+            <div class="inline-form-row">
+              <input type="text" id="familyCodeInput" class="form-input" maxlength="20" placeholder="Örn: 2026" />
+              <button type="button" class="btn-primary" id="saveFamilyCodeBtn">Bağlan</button>
+            </div>
+            <div class="sync-info-box" id="syncInfoBox"></div>
+          </div>
+        </div>
+
+        <!-- AKORDİYON 3: VELİ PIN GÜVENLİĞİ -->
+        <div class="settings-accordion" id="accParentPin">
+          <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="accParentPin">
+            <span>Veli Güvenliği (PIN Kodu)</span>
+            <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="settings-acc-body">
+            <div id="parentPinLockedNotice" class="locked-notice">
+              PIN kodunu değiştirmek için üst bardan <strong>Veli Kontrol Modu</strong>'na geçin.
+            </div>
+            <div id="parentPinControls" class="hidden">
+              <p class="settings-desc">4 haneli yeni Veli PIN kodunuzu belirleyin (varsayılan: 1234).</p>
+              <div class="inline-form-row">
+                <input type="password" id="newPinInput" class="form-input" inputmode="numeric" maxlength="4" placeholder="Yeni 4 haneli PIN" />
+                <button type="button" class="btn-primary" id="saveNewPinBtn">Güncelle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AKORDİYON 4: AKŞAM RUTİNLERİNİ ÖZELLEŞTİR -->
+        <div class="settings-accordion hidden" id="routineManagerCard">
+          <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="routineManagerCard">
+            <span>Akşam Rutinlerini Özelleştir</span>
+            <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="settings-acc-body">
+            <p class="settings-desc">Her gün listede görünecek akşam rutinlerini ekleyin veya çıkarın.</p>
+            <div class="inline-form-row">
+              <input type="text" id="newRoutineInput" class="form-input" maxlength="80" placeholder="Yeni rutin ekle..." />
+              <button type="button" class="btn-primary" id="addRoutineItemBtn">Ekle</button>
+            </div>
+            <ul class="manage-routine-list" id="manageRoutineList"></ul>
+          </div>
+        </div>
+
+        <!-- AKORDİYON 5: HIZLI TEST VE ÖRNEK VERİ -->
+        <div class="settings-accordion" id="accSampleData">
+          <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="accSampleData">
+            <span>Hızlı Test ve Örnek Veri</span>
+            <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="settings-acc-body">
+            <p class="settings-desc">Uygulamayı hemen denemek için bu haftaya örnek ödevler ekleyebilirsiniz.</p>
+            <div>
+              <button type="button" class="btn-secondary" id="loadSampleDataBtn">Örnek Ödevleri Yükle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VELİ RAPORU (SADECE VELİ MODUNDA ERİŞİLEBİLİR) -->
+  <div class="modal-backdrop modal-top hidden" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-header">
+        <h3 id="reportModalTitle">Haftalık / Günlük Rapor</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="reportModal" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="reportModalBody">
+        <!-- Rapor Kapsam ve Tarih Kontrolleri -->
+        <div class="report-controls">
+          <div class="report-scope-tabs" role="tablist" aria-label="Rapor Kapsamı">
+            <button type="button" class="report-scope-btn active" data-report-scope="week">Tüm Hafta</button>
+            <button type="button" class="report-scope-btn" data-report-scope="weekend">Hafta Sonu</button>
+            <button type="button" class="report-scope-btn" data-report-scope="date">Tarih Seç</button>
+          </div>
+
+          <div class="report-week-nav" id="reportWeekNav">
+            <button type="button" class="nav-arrow-btn" id="reportPrevWeekBtn" aria-label="Önceki Hafta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <span class="report-week-label" id="reportWeekLabel">Hafta</span>
+            <button type="button" class="nav-arrow-btn" id="reportNextWeekBtn" aria-label="Sonraki Hafta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="report-date-row hidden" id="reportDatePickerRow">
+            <label for="reportDateInput">Tarih:</label>
+            <input type="date" id="reportDateInput" class="report-date-input" />
+            <div class="report-day-quick-chips" id="reportDayQuickChips"></div>
+          </div>
+        </div>
+
+        <!-- Canlı Rapor Önizlemesi -->
+        <div class="report-preview-card" id="reportPreviewContent">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+
+        <!-- İndirme Butonları -->
+        <div class="report-actions-bar">
+          <button type="button" class="btn-secondary" data-close-modal="reportModal">Kapat</button>
+          <button type="button" class="btn-primary" id="downloadReportPngBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Resim Olarak İndir (PNG)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+
+  <!-- Uygulama Dosyaları -->
+  <script src="./firebase-config.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
