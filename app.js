@@ -243,6 +243,7 @@
     meta: cloneDefaultMeta(),
     openHomeworkIds: new Set(),
     manageSelectedSubject: 'Matematik',
+    editingRoutineId: null,
     report: {
       scope: 'week', // 'week' | 'weekend' | 'date'
       weekStartDate: getMondayOfWeek(todayInitial),
@@ -344,7 +345,6 @@
     newRoutineInput: document.getElementById('newRoutineInput'),
     addRoutineItemBtn: document.getElementById('addRoutineItemBtn'),
     manageRoutineList: document.getElementById('manageRoutineList'),
-    loadSampleDataBtn: document.getElementById('loadSampleDataBtn'),
 
     // Rapor Modalı (Sadece Veli)
     reportModal: document.getElementById('reportModal'),
@@ -1203,25 +1203,43 @@
       )
       .join('');
 
-    // 3. Veli PIN ve rutinler
+    // 3. Veli PIN kontrolü (PIN sadece Veli modunda değiştirilir)
     const isParent = state.role === 'parent';
     el.parentPinLockedNotice.classList.toggle('hidden', isParent);
     el.parentPinControls.classList.toggle('hidden', !isParent);
-    el.routineManagerCard.classList.toggle('hidden', !isParent);
 
-    if (isParent) {
-      const routines = state.meta.routines || DEFAULT_ROUTINES;
-      el.manageRoutineList.innerHTML = routines
-        .map(
-          (r) => `
+    // 4. Akşam rutinleri ekleme / düzenleme / silme listesi (her zaman erişilebilir)
+    const routines = state.meta.routines || DEFAULT_ROUTINES;
+    el.manageRoutineList.innerHTML = routines
+      .map((r) => {
+        if (state.editingRoutineId === r.id) {
+          return `
             <li class="manage-routine-row">
-              <span>${escapeHtml(r.label)}</span>
-              <button type="button" class="card-icon-btn danger" data-remove-routine="${escapeHtml(r.id)}" title="Rutini Sil">✕</button>
+              <input
+                type="text"
+                class="routine-edit-input"
+                id="editRoutineInput_${escapeHtml(r.id)}"
+                value="${escapeHtml(r.label)}"
+                maxlength="80"
+              />
+              <div class="manage-routine-actions">
+                <button type="button" class="routine-edit-save-btn" data-save-routine="${escapeHtml(r.id)}">Kaydet</button>
+                <button type="button" class="routine-edit-cancel-btn" data-cancel-routine-edit="1">İptal</button>
+              </div>
             </li>
-          `
-        )
-        .join('');
-    }
+          `;
+        }
+        return `
+          <li class="manage-routine-row">
+            <span class="manage-routine-row-text">${escapeHtml(r.label)}</span>
+            <div class="manage-routine-actions">
+              <button type="button" class="card-icon-btn" data-edit-routine="${escapeHtml(r.id)}" title="Rutini Düzenle" aria-label="Rutini Düzenle">✎</button>
+              <button type="button" class="card-icon-btn danger" data-remove-routine="${escapeHtml(r.id)}" title="Rutini Sil" aria-label="Rutini Sil">✕</button>
+            </div>
+          </li>
+        `;
+      })
+      .join('');
   }
 
   function openSettingsAccordion(targetAccId) {
@@ -1424,94 +1442,6 @@
     if (!anyOpen) {
       document.body.style.overflow = '';
     }
-  }
-
-  /* =========================================================================
-     ÖRNEK TEST VERİSİ YÜKLEME
-     ========================================================================= */
-  async function loadSampleData() {
-    const monday = getMondayOfWeek(new Date());
-    const todaySlot = normalizeToSlotDate(formatDateKey(new Date()));
-    const tomorrowSlot = normalizeToSlotDate(formatDateKey(addDays(new Date(), 1)));
-    const weekendSlot = formatDateKey(addDays(monday, 5));
-
-    const samples = [
-      {
-        id: generateId('hw'),
-        date: todaySlot,
-        subject: 'Matematik',
-        book: 'Hız Yayınları Soru Bankası',
-        details: 's. 45-48 arası kesirlerle işlemler testleri',
-        inBag: true,
-        studentDone: true,
-        parentApproved: true,
-        parentNote: 'Aferin Dide, işlemlerin çok düzenli!',
-        createdAt: Date.now() - 30000,
-        updatedAt: Date.now()
-      },
-      {
-        id: generateId('hw'),
-        date: todaySlot,
-        subject: 'Fen Bilimleri',
-        book: 'Ders Kitabı',
-        details: 's. 72 ünite sonu değerlendirme soruları',
-        inBag: true,
-        studentDone: true,
-        parentApproved: false,
-        parentNote: '',
-        createdAt: Date.now() - 20000,
-        updatedAt: Date.now()
-      },
-      {
-        id: generateId('hw'),
-        date: todaySlot,
-        subject: 'İngilizce',
-        book: 'Kelime Defteri',
-        details: 'Unit 4 yeni kelimeler deftere 2 kez yazılacak',
-        inBag: false,
-        studentDone: false,
-        parentApproved: false,
-        parentNote: '',
-        createdAt: Date.now() - 10000,
-        updatedAt: Date.now()
-      },
-      {
-        id: generateId('hw'),
-        date: tomorrowSlot,
-        subject: 'Türkçe',
-        book: 'Arı Yayınları Atölyem',
-        details: 'Paragrafta anlam Test 5 ve Test 6',
-        inBag: true,
-        studentDone: false,
-        parentApproved: false,
-        parentNote: '',
-        createdAt: Date.now() - 5000,
-        updatedAt: Date.now()
-      },
-      {
-        id: generateId('hw'),
-        date: weekendSlot,
-        subject: 'Sosyal Bilgiler',
-        book: 'Okyanus Master',
-        details: 'Hafta sonu tekrar testi s. 58-61',
-        inBag: false,
-        studentDone: false,
-        parentApproved: false,
-        parentNote: '',
-        createdAt: Date.now(),
-        updatedAt: Date.now()
-      }
-    ];
-
-    for (const hw of samples) {
-      await upsertHomework(hw);
-    }
-
-    closeModal('settingsModal');
-    state.selectedDate = todaySlot;
-    state.weekStartDate = getMondayOfWeek(new Date());
-    renderAll();
-    showToast('Örnek ödevler yüklendi!', 'success');
   }
 
   /* =========================================================================
@@ -1990,9 +1920,9 @@
     // 2x2 Özet Kutuları (Telefonda çok net ve ferah)
     const statsCards = [
       { num: String(data.stats.totalHw), lbl: 'Toplam Ödev', bg: '#FAF6F3', bd: '#DEDBD2', numCol: '#4A5759' },
-      { num: String(data.stats.doneHw), lbl: `Yapılan (Onaylı: ${data.stats.approvedHw})`, bg: '#EAF3EB', bd: '#B0C4B1', numCol: '#567D5A' },
-      { num: String(data.stats.pendingHw), lbl: 'Yapılmayan', bg: data.stats.pendingHw > 0 ? '#FDEEEF' : '#FAF6F3', bd: data.stats.pendingHw > 0 ? '#EDAFB8' : '#DEDBD2', numCol: data.stats.pendingHw > 0 ? '#C25868' : '#4A5759' },
-      { num: `%${data.stats.routinePct}`, lbl: `Akşam Rutini (${data.stats.routineDone}/${data.stats.routineTotal})`, bg: '#EBF0F0', bd: '#B8C7C9', numCol: '#4A5759' }
+      { num: String(data.stats.doneHw), lbl: `Yapılan (Onaylı: ${data.stats.approvedHw})`, bg: '#E9F9EF', bd: '#7AD19D', numCol: '#1E874B' },
+      { num: String(data.stats.pendingHw), lbl: 'Yapılmayan', bg: data.stats.pendingHw > 0 ? '#FFEDF0' : '#FAF6F3', bd: data.stats.pendingHw > 0 ? '#F5A3AE' : '#DEDBD2', numCol: data.stats.pendingHw > 0 ? '#D94152' : '#4A5759' },
+      { num: `%${data.stats.routinePct}`, lbl: `Akşam Rutini (${data.stats.routineDone}/${data.stats.routineTotal})`, bg: '#FFF8DB', bd: '#F2CE63', numCol: '#B87B00' }
     ];
     const gap = 10;
     const cardW = (INNER - gap) / 2;
@@ -2073,11 +2003,11 @@
             ctx.stroke();
           }
 
-          // Durum rozeti sağ üstte
+          // Durum rozeti sağ üstte (Kırmızı -> Sarı -> Yeşil)
           const hw = row.hw;
-          const stBg = hw.parentApproved ? '#EAF3EB' : hw.studentDone ? '#E8EFF0' : '#FDEEEF';
-          const stCol = hw.parentApproved ? '#567D5A' : hw.studentDone ? '#4A5759' : '#C25868';
-          drawRoundedRect(ctx, PAD + INNER - row.pillW - 12, ry + 10, row.pillW, 24, 12);
+          const stBg = hw.parentApproved ? '#22A05B' : hw.studentDone ? '#EAB308' : '#D94152';
+          const stCol = hw.parentApproved ? '#FFFFFF' : hw.studentDone ? '#3D2B00' : '#FFFFFF';
+          drawRoundedRect(ctx, PAD + INNER - row.pillW - 12, ry + 10, row.pillW, 24, 6);
           ctx.fillStyle = stBg;
           ctx.fill();
           ctx.fillStyle = stCol;
@@ -2728,7 +2658,6 @@
 
     // Rutin ekle
     el.addRoutineItemBtn.addEventListener('click', async () => {
-      if (state.role !== 'parent') return;
       const text = el.newRoutineInput.value.trim();
       if (!text) return;
       const current = state.meta.routines || DEFAULT_ROUTINES;
@@ -2739,25 +2668,66 @@
       showToast('Yeni akşam rutini eklendi.', 'success');
     });
 
-    // Rutin sil
+    // Rutin düzenle / kaydet / iptal / sil
     el.manageRoutineList.addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-remove-routine]');
-      if (!btn || state.role !== 'parent') return;
-      const rid = btn.dataset.removeRoutine;
+      const editBtn = e.target.closest('[data-edit-routine]');
+      if (editBtn) {
+        state.editingRoutineId = editBtn.dataset.editRoutine;
+        renderSettingsModalContent();
+        const inp = document.getElementById(`editRoutineInput_${state.editingRoutineId}`);
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+        return;
+      }
+
+      const cancelBtn = e.target.closest('[data-cancel-routine-edit]');
+      if (cancelBtn) {
+        state.editingRoutineId = null;
+        renderSettingsModalContent();
+        return;
+      }
+
+      const saveBtn = e.target.closest('[data-save-routine]');
+      if (saveBtn) {
+        const rid = saveBtn.dataset.saveRoutine;
+        const inp = document.getElementById(`editRoutineInput_${rid}`);
+        const newLabel = inp ? inp.value.trim() : '';
+        if (!newLabel) {
+          showToast('Rutin metni boş olamaz.', 'error');
+          return;
+        }
+        const current = state.meta.routines || DEFAULT_ROUTINES;
+        const updated = current.map((r) => (r.id === rid ? { ...r, label: newLabel } : r));
+        state.editingRoutineId = null;
+        await saveMetaChanges({ routines: updated });
+        renderSettingsModalContent();
+        showToast('Akşam rutini güncellendi.', 'success');
+        return;
+      }
+
+      const removeBtn = e.target.closest('[data-remove-routine]');
+      if (!removeBtn) return;
+      const rid = removeBtn.dataset.removeRoutine;
       const current = state.meta.routines || DEFAULT_ROUTINES;
       if (current.length <= 1) {
         showToast('En az 1 rutin kalmalıdır.', 'error');
         return;
       }
+      if (state.editingRoutineId === rid) state.editingRoutineId = null;
       const updated = current.filter((r) => r.id !== rid);
       await saveMetaChanges({ routines: updated });
       renderSettingsModalContent();
       showToast('Rutin kaldırıldı.');
     });
 
-    // Örnek veri yükle
-    el.loadSampleDataBtn.addEventListener('click', () => {
-      loadSampleData();
+    el.manageRoutineList.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && state.editingRoutineId) {
+        e.preventDefault();
+        const saveBtn = el.manageRoutineList.querySelector(`[data-save-routine="${state.editingRoutineId}"]`);
+        if (saveBtn) saveBtn.click();
+      }
     });
 
     // Modal kapatma

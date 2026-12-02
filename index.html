@@ -122,10 +122,9 @@
         </div>
 
         <div class="calendar-legend">
-          <span class="legend-item"><i class="dot dot-pending"></i>Bekleyen</span>
-          <span class="legend-item"><i class="dot dot-done"></i>Onay Bekliyor</span>
+          <span class="legend-item"><i class="dot dot-pending"></i>Yapılmadı</span>
+          <span class="legend-item"><i class="dot dot-done"></i>Yapıldı (Onay Bekliyor)</span>
           <span class="legend-item"><i class="dot dot-approved"></i>Veli Onaylı</span>
-          <span class="legend-item"><i class="dot dot-bag-warn"></i>Çanta Eksik</span>
         </div>
       </section>
 
@@ -478,37 +477,21 @@
           </div>
         </div>
 
-        <!-- AKORDİYON 4: AKŞAM RUTİNLERİNİ ÖZELLEŞTİR -->
-        <div class="settings-accordion hidden" id="routineManagerCard">
+        <!-- AKORDİYON 4: AKŞAM RUTİNLERİNİ DÜZENLE -->
+        <div class="settings-accordion" id="routineManagerCard">
           <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="routineManagerCard">
-            <span>Akşam Rutinlerini Özelleştir</span>
+            <span>Akşam Rutinlerini Düzenle</span>
             <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
           <div class="settings-acc-body">
-            <p class="settings-desc">Her gün listede görünecek akşam rutinlerini ekleyin veya çıkarın.</p>
+            <p class="settings-desc">Her gün listede görünecek akşam rutinlerini ekleyebilir, mevcut rutinleri düzenleyebilir veya silebilirsiniz.</p>
             <div class="inline-form-row">
               <input type="text" id="newRoutineInput" class="form-input" maxlength="80" placeholder="Yeni rutin ekle..." />
               <button type="button" class="btn-primary" id="addRoutineItemBtn">Ekle</button>
             </div>
             <ul class="manage-routine-list" id="manageRoutineList"></ul>
-          </div>
-        </div>
-
-        <!-- AKORDİYON 5: HIZLI TEST VE ÖRNEK VERİ -->
-        <div class="settings-accordion" id="accSampleData">
-          <button type="button" class="settings-acc-trigger" data-toggle-settings-acc="accSampleData">
-            <span>Hızlı Test ve Örnek Veri</span>
-            <svg class="settings-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="settings-acc-body">
-            <p class="settings-desc">Uygulamayı hemen denemek için bu haftaya örnek ödevler ekleyebilirsiniz.</p>
-            <div>
-              <button type="button" class="btn-secondary" id="loadSampleDataBtn">Örnek Ödevleri Yükle</button>
-            </div>
           </div>
         </div>
       </div>

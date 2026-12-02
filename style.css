@@ -32,31 +32,33 @@
   --accent-border: #EDAFB8;
   --accent-text: #FFFFFF;
 
-  /* Durum Renkleri (Paletle Uyumlu) */
-  --pending: #8C8A82;
-  --pending-soft: #F2F0EA;
-  --pending-border: #DEDBD2;
+  /* Durum Renkleri — Belirgin Trafik Işığı Vurgusu (Kırmızı -> Sarı -> Yeşil) */
+  --pending: #D94152;
+  --pending-soft: #FFEDF0;
+  --pending-border: #F5A3AE;
 
-  --student-done: #4A5759;
-  --student-done-soft: #E8EFF0;
-  --student-done-border: #B8C7C9;
+  --student-done: #B87B00;
+  --student-done-dot: #EAB308;
+  --student-done-soft: #FFF8DB;
+  --student-done-border: #F2CE63;
 
-  --approved: #567D5A;
-  --approved-soft: #EAF3EB;
-  --approved-border: #B0C4B1;
+  --approved: #1E874B;
+  --approved-dot: #22A05B;
+  --approved-soft: #E9F9EF;
+  --approved-border: #7AD19D;
 
-  --danger: #C25868;
-  --danger-soft: #FDEEEF;
-  --danger-border: #EDAFB8;
+  --danger: #D94152;
+  --danger-soft: #FFEDF0;
+  --danger-border: #F5A3AE;
 
-  --warning: #B57D4A;
+  --warning: #D98B0A;
 
-  /* Yumuşak, Modern ve Tatlı Çizgi (Yuvarlak Köşeler) */
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  /* Daha Dengeli, Az Yuvarlatılmış Modern Köşeler */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 8px;
 
   /* Yumuşak Gölgeler */
   --shadow-xs: 0 2px 8px rgba(74, 87, 89, 0.05);
@@ -181,17 +183,36 @@ button {
 .sync-dot {
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   background: var(--stone);
   display: inline-block;
 }
 
 .sync-dot.online {
-  background: var(--sage-deep);
+  background: var(--approved-dot);
+  box-shadow: 0 0 0 0 rgba(34, 160, 91, 0.5);
+  animation: syncPulse 2.4s infinite;
 }
 
 .sync-dot.local {
-  background: var(--rose-deep);
+  background: var(--student-done-dot);
+}
+
+@keyframes syncPulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 160, 91, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 160, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 160, 91, 0); }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .header-actions {
@@ -381,8 +402,12 @@ button {
   background: var(--bg-page);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
-  transition: all 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   text-align: center;
+}
+
+.day-cell:active {
+  transform: scale(0.95);
 }
 
 .day-cell.is-weekend {
@@ -463,46 +488,52 @@ button {
 }
 
 .day-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-pill);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .day-dot.pending { background: var(--pending); }
-.day-dot.done { background: var(--student-done); }
-.day-dot.approved { background: var(--sage-deep); }
+.day-dot.done { background: var(--student-done-dot); }
+.day-dot.approved { background: var(--approved-dot); }
 
-.day-cell.is-selected .day-dot.pending { background: rgba(255, 255, 255, 0.6); }
-.day-cell.is-selected .day-dot.done { background: #F7E1D7; }
-.day-cell.is-selected .day-dot.approved { background: #D8F0DA; }
+.day-cell.is-selected .day-dot.pending { background: #FFCCD2; }
+.day-cell.is-selected .day-dot.done { background: #FDE047; }
+.day-cell.is-selected .day-dot.approved { background: #86EFAC; }
 
 .day-count-badge {
   font-size: 9.5px;
   font-weight: 800;
   line-height: 1;
-  padding: 2px 6px;
-  border-radius: var(--radius-pill);
+  padding: 2px 5px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
 }
 
 .day-count-badge.status-pending {
   background: var(--pending-soft);
   color: var(--pending);
+  border-color: var(--pending-border);
 }
 
 .day-count-badge.status-done {
   background: var(--student-done-soft);
   color: var(--student-done);
+  border-color: var(--student-done-border);
 }
 
 .day-count-badge.status-approved {
   background: var(--approved-soft);
   color: var(--approved);
+  border-color: var(--approved-border);
 }
 
 .day-cell.is-selected .day-count-badge {
   background: rgba(255, 255, 255, 0.24);
   color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .day-bag-flag {
@@ -512,7 +543,7 @@ button {
   width: 7px;
   height: 7px;
   background: var(--danger);
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
 }
 
 .day-cell.is-selected .day-bag-flag {
@@ -542,13 +573,13 @@ button {
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   display: inline-block;
 }
 
 .dot-pending { background: var(--pending); }
-.dot-done { background: var(--student-done); }
-.dot-approved { background: var(--sage-deep); }
+.dot-done { background: var(--student-done-dot); }
+.dot-approved { background: var(--approved-dot); }
 .dot-bag-warn { background: var(--danger); }
 
 /* SEÇİLİ GÜN ÖZET BANDI */
@@ -700,16 +731,17 @@ button {
   font-size: 13px;
   font-weight: 800;
   box-shadow: 0 4px 12px rgba(74, 87, 89, 0.12);
-  transition: all 0.18s ease;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(74, 87, 89, 0.18);
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: scale(0.96);
 }
 
 .btn-secondary {
@@ -905,25 +937,48 @@ button {
 }
 
 .hw-card {
-  background: var(--bg-page);
-  border: 1.5px solid var(--border);
+  background: var(--pending-soft);
+  border: 1.5px solid var(--pending-border);
+  border-left: 5px solid var(--pending);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  animation: cardReveal 0.22s ease-out;
+}
+
+.hw-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
 }
 
 .hw-card.is-open {
   background: #FFFFFF;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
+}
+
+.hw-card.status-pending {
+  border-color: var(--pending-border);
+  border-left-color: var(--pending);
 }
 
 .hw-card.status-done {
+  background: var(--student-done-soft);
   border-color: var(--student-done-border);
+  border-left-color: var(--student-done-dot);
+}
+
+.hw-card.status-done.is-open {
+  background: #FFFEF7;
 }
 
 .hw-card.status-approved {
-  border-color: var(--sage);
-  background: #FAFDF9;
+  background: var(--approved-soft);
+  border-color: var(--approved-border);
+  border-left-color: var(--approved-dot);
+}
+
+.hw-card.status-approved.is-open {
+  background: #F9FEFB;
 }
 
 /* Ödev Akordiyon Başlığı */
@@ -974,23 +1029,24 @@ button {
 .status-pill {
   font-size: 10.5px;
   font-weight: 800;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
 }
 
 .status-pill.pending {
-  background: var(--pending-soft);
-  color: var(--pending);
+  background: var(--pending);
+  color: #FFFFFF;
 }
 
 .status-pill.done {
-  background: var(--student-done-soft);
-  color: var(--student-done);
+  background: var(--student-done-dot);
+  color: #3D2B00;
 }
 
 .status-pill.approved {
-  background: var(--approved-soft);
-  color: var(--approved);
+  background: var(--approved-dot);
+  color: #FFFFFF;
 }
 
 .mini-bag-tag {
@@ -1157,9 +1213,13 @@ button {
   font-size: 11.5px;
   font-weight: 800;
   color: var(--text-secondary);
-  transition: all 0.16s ease;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease;
   text-align: center;
   line-height: 1.15;
+}
+
+.step-btn:active:not(.locked) {
+  transform: scale(0.95);
 }
 
 .step-btn:hover:not(.locked) {
@@ -1169,13 +1229,13 @@ button {
 
 .step-btn.step-bag.active {
   background: var(--approved-soft);
-  border-color: var(--sage);
+  border-color: var(--approved-border);
   color: var(--approved);
 }
 
 .step-btn.step-bag.warn {
   background: var(--danger-soft);
-  border-color: var(--rose);
+  border-color: var(--danger-border);
   color: var(--danger);
 }
 
@@ -1183,12 +1243,14 @@ button {
   background: var(--student-done-soft);
   border-color: var(--student-done-border);
   color: var(--student-done);
+  animation: popBounce 0.25s ease;
 }
 
 .step-btn.step-approved.active {
-  background: var(--sage-deep);
-  border-color: var(--sage-deep);
+  background: var(--approved-dot);
+  border-color: var(--approved-dot);
   color: #FFFFFF;
+  animation: popBounce 0.25s ease;
 }
 
 .step-btn.locked {
@@ -1345,9 +1407,14 @@ button {
 }
 
 .routine-item.checked .routine-checkbox {
-  background: var(--sage-deep);
-  border-color: var(--sage-deep);
+  background: var(--approved-dot);
+  border-color: var(--approved-dot);
   color: #FFFFFF;
+  animation: popBounce 0.25s ease;
+}
+
+.routine-item:active {
+  transform: scale(0.985);
 }
 
 .routine-label {
@@ -1429,16 +1496,16 @@ button {
   max-height: 92dvh;
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 24px 24px 0 0;
+  border-radius: 14px 14px 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-shadow: var(--shadow-md);
-  animation: sheetSlideUp 0.2s ease-out;
+  animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-backdrop.modal-top .modal-sheet {
-  border-radius: 20px;
+  border-radius: 12px;
   max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px));
 }
 
@@ -1448,7 +1515,7 @@ button {
 
 @media (min-width: 560px) {
   .modal-sheet {
-    border-radius: 24px;
+    border-radius: 14px;
   }
 }
 
@@ -2134,18 +2201,18 @@ button {
 }
 
 .report-status-tag.approved {
-  background: var(--approved-soft);
-  color: var(--approved);
+  background: var(--approved-dot);
+  color: #FFFFFF;
 }
 
 .report-status-tag.done {
-  background: var(--student-done-soft);
-  color: var(--student-done);
+  background: var(--student-done-dot);
+  color: #3D2B00;
 }
 
 .report-status-tag.pending {
-  background: var(--danger-soft);
-  color: var(--danger);
+  background: var(--pending);
+  color: #FFFFFF;
 }
 
 .report-routine-table {
@@ -2282,13 +2349,59 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 8px 10px;
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   font-size: 12.5px;
   font-weight: 700;
   color: var(--slate);
+}
+
+.manage-routine-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.manage-routine-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.routine-edit-input {
+  flex: 1;
+  height: 32px;
+  padding: 0 9px;
+  border: 1.5px solid var(--rose-deep);
+  border-radius: var(--radius-xs);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--slate);
+  background: #FFFFFF;
+}
+
+.routine-edit-save-btn {
+  height: 32px;
+  padding: 0 10px;
+  background: var(--approved-dot);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-xs);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.routine-edit-cancel-btn {
+  height: 32px;
+  padding: 0 8px;
+  background: var(--stone-soft);
+  color: var(--slate);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 11.5px;
+  font-weight: 800;
 }
 
 /* TOAST */
