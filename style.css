@@ -68,12 +68,116 @@
   --font-sans: 'Nunito', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Veli Kontrol Modu Tema Vurgusu (Paletin Koyu Arduvaz Tonu #4A5759) */
+/* Veli Kontrol Modu Özel Renk Paleti (#131B2B, #2F4A63, #5B91A3, #CFEAE0) */
+/* Not: Ödevlerin Kırmızı / Sarı / Yeşil durum renkleri değişmez */
 body[data-role="parent"] {
-  --accent: #4A5759;
-  --accent-hover: #3B4648;
-  --accent-soft: #E9EFEF;
-  --accent-border: #B0C4B1;
+  --bg-page: #F1F7F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E6F2EE;
+  --bg-hover: #D6EBE4;
+  --border: #C5DDD5;
+  --border-strong: #9CBDC4;
+
+  --text-primary: #131B2B;
+  --text-secondary: #2F4A63;
+  --text-muted: #5B7D8E;
+
+  --slate: #131B2B;
+  --slate-soft: #E4F2EE;
+  --blush: #CFEAE0;
+  --blush-soft: #EBF6F2;
+  --rose: #5B91A3;
+  --rose-deep: #2F4A63;
+  --rose-darker: #131B2B;
+  --stone: #C5DDD5;
+  --stone-soft: #EAF3F0;
+  --sage: #5B91A3;
+  --sage-soft: #CFEAE0;
+  --sage-deep: #2F4A63;
+
+  --accent: #2F4A63;
+  --accent-hover: #131B2B;
+  --accent-soft: #CFEAE0;
+  --accent-border: #5B91A3;
+  --accent-text: #FFFFFF;
+}
+
+body[data-role="parent"] {
+  background-color: #F1F7F6;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(207, 234, 224, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 95% 18%, rgba(91, 145, 163, 0.22) 0%, transparent 45%);
+}
+
+body[data-role="parent"] .app-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: #C5DDD5;
+}
+
+body[data-role="parent"] .parent-banner {
+  background: linear-gradient(135deg, #CFEAE0 0%, #E5F4EF 100%);
+  border: 1.5px solid #5B91A3;
+}
+
+body[data-role="parent"] .parent-banner-text strong {
+  color: #131B2B;
+}
+
+body[data-role="parent"] .parent-banner-text span {
+  color: #2F4A63;
+}
+
+body[data-role="parent"] .btn-report-sm {
+  background: #131B2B;
+  color: #CFEAE0;
+}
+
+body[data-role="parent"] .btn-report-sm:hover {
+  background: #2F4A63;
+  color: #FFFFFF;
+}
+
+body[data-role="parent"] .day-cell.is-weekend:not(.is-selected) {
+  background: #E8F4F0;
+  border-color: #B4D4CA;
+}
+
+body[data-role="parent"] .day-cell.is-today:not(.is-selected) {
+  border-color: #5B91A3;
+  box-shadow: 0 0 0 2px rgba(91, 145, 163, 0.24);
+}
+
+body[data-role="parent"] .day-cell.is-selected {
+  background: #2F4A63;
+  border-color: #131B2B;
+}
+
+body[data-role="parent"] .modal-header {
+  background: #CFEAE0;
+  border-bottom-color: #A7CFC2;
+}
+
+body[data-role="parent"] .modal-header h3 {
+  color: #131B2B;
+}
+
+body[data-role="parent"] .parent-note-display {
+  background: #EBF6F2;
+  border-color: #9EC5CE;
+  color: #131B2B;
+}
+
+body[data-role="parent"] .note-save-btn {
+  background: #2F4A63;
+}
+
+body[data-role="parent"] .report-scope-btn.active {
+  background: #2F4A63;
+}
+
+body[data-role="parent"] .report-period-badge {
+  background: #CFEAE0;
+  color: #131B2B;
 }
 
 *, *::before, *::after {

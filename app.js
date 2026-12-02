@@ -263,11 +263,15 @@
     metaThemeColor: document.getElementById('metaThemeColor'),
     syncDot: document.getElementById('syncDot'),
     syncStatusText: document.getElementById('syncStatusText'),
-    familyCodeDisplay: document.getElementById('familyCodeDisplay'),
-    openFamilyCodeBtn: document.getElementById('openFamilyCodeBtn'),
     openReportHeaderBtn: document.getElementById('openReportHeaderBtn'),
     installPwaBtn: document.getElementById('installPwaBtn'),
     openSettingsBtn: document.getElementById('openSettingsBtn'),
+    openRoomModalBtn: document.getElementById('openRoomModalBtn'),
+
+    // Ufak Oda Modalı
+    roomModal: document.getElementById('roomModal'),
+    quickRoomCodeInput: document.getElementById('quickRoomCodeInput'),
+    saveQuickRoomCodeBtn: document.getElementById('saveQuickRoomCodeBtn'),
 
     studentRoleBtn: document.getElementById('studentRoleBtn'),
     parentRoleBtn: document.getElementById('parentRoleBtn'),
@@ -460,7 +464,6 @@
   }
 
   function updateSyncStatusUI() {
-    el.familyCodeDisplay.textContent = state.familyCode;
     if (state.syncMode === 'firebase') {
       if (!state.isOnline) {
         el.syncDot.className = 'sync-dot local';
@@ -738,13 +741,16 @@
     el.parentRoleBtn.setAttribute('aria-selected', String(isParent));
     el.parentBanner.classList.toggle('hidden', !isParent);
     el.openReportHeaderBtn.classList.toggle('hidden', !isParent);
+    el.openSettingsBtn.classList.toggle('hidden', !isParent);
+    el.openCatalogFromFormBtn.classList.toggle('hidden', !isParent);
     el.manageRoutinesShortcutBtn.classList.toggle('hidden', !isParent);
 
     if (!isParent) {
       closeModal('reportModal');
+      closeModal('settingsModal');
     }
 
-    el.metaThemeColor.setAttribute('content', isParent ? '#4A5759' : '#EDAFB8');
+    el.metaThemeColor.setAttribute('content', isParent ? '#131B2B' : '#EDAFB8');
 
     renderAll();
   }
@@ -1242,10 +1248,10 @@
       .join('');
   }
 
-  function openSettingsAccordion(targetAccId) {
+  function openSettingsAccordion(targetAccId = null) {
     const all = el.settingsModal.querySelectorAll('.settings-accordion');
     all.forEach((acc) => {
-      acc.classList.toggle('is-open', acc.id === targetAccId);
+      acc.classList.toggle('is-open', Boolean(targetAccId) && acc.id === targetAccId);
     });
   }
 
@@ -1869,49 +1875,49 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(SCALE, SCALE);
 
-    // Arka plan
-    ctx.fillStyle = '#FAF6F3';
+    // Arka plan (Veli Paleti #F1F7F6 / #CFEAE0 / #2F4A63 / #131B2B)
+    ctx.fillStyle = '#F1F7F6';
     ctx.fillRect(0, 0, W, totalH);
 
     // Ana beyaz kart
-    drawRoundedRect(ctx, OUTER_M, OUTER_M, W - OUTER_M * 2, totalH - OUTER_M * 2, 22);
+    drawRoundedRect(ctx, OUTER_M, OUTER_M, W - OUTER_M * 2, totalH - OUTER_M * 2, 14);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = '#DEDBD2';
+    ctx.strokeStyle = '#C5DDD5';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     let y = PAD;
 
     // Üst Başlık Kartı (Dikey Mobil Tasarım)
-    drawRoundedRect(ctx, PAD, y, INNER, 102, 16);
-    ctx.fillStyle = '#F7E1D7';
+    drawRoundedRect(ctx, PAD, y, INNER, 102, 10);
+    ctx.fillStyle = '#CFEAE0';
     ctx.fill();
 
     // Dönem rozeti (sol üst)
     ctx.font = '800 11.5px "Nunito", "Segoe UI", sans-serif';
     const tagW = ctx.measureText(data.periodTag).width + 22;
-    drawRoundedRect(ctx, PAD + 16, y + 14, tagW, 24, 12);
-    ctx.fillStyle = '#4A5759';
+    drawRoundedRect(ctx, PAD + 16, y + 14, tagW, 24, 6);
+    ctx.fillStyle = '#131B2B';
     ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#CFEAE0';
     ctx.textAlign = 'center';
     ctx.fillText(data.periodTag, PAD + 16 + tagW / 2, y + 30);
 
     // Hazırlanma tarihi (sağ üst)
     const createdStr = formatSlotFullTitleTr(formatDateKey(new Date()));
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#5D6A6C';
+    ctx.fillStyle = '#2F4A63';
     ctx.font = '700 11.5px "Nunito", "Segoe UI", sans-serif';
     ctx.fillText(createdStr, PAD + INNER - 16, y + 30);
     ctx.textAlign = 'left';
 
     // Başlık & dönem
-    ctx.fillStyle = '#4A5759';
+    ctx.fillStyle = '#131B2B';
     ctx.font = '800 20px "Nunito", "Segoe UI", sans-serif';
     ctx.fillText(`${DEFAULTS.studentName} — Ödev & Rutin`, PAD + 16, y + 64);
 
-    ctx.fillStyle = '#5D6A6C';
+    ctx.fillStyle = '#2F4A63';
     ctx.font = '700 13.5px "Nunito", "Segoe UI", sans-serif';
     ctx.fillText(data.periodTitle, PAD + 16, y + 86);
 
@@ -2432,8 +2438,9 @@
       }
     });
 
-    // Ödev formundan Ders / Kaynak Yönetimine hızlı geçiş
+    // Ödev formundan Ders / Kaynak Yönetimine hızlı geçiş (Sadece Veli Modu)
     el.openCatalogFromFormBtn.addEventListener('click', () => {
+      if (state.role !== 'parent') return;
       const currentSubj = el.hwSubjectInput.value || state.manageSelectedSubject;
       state.manageSelectedSubject = currentSubj;
       closeModal('homeworkModal');
@@ -2610,21 +2617,47 @@
       }
     });
 
-    // Ayarlar açma butonları
-    el.openFamilyCodeBtn.addEventListener('click', () => {
-      renderSettingsModalContent();
-      openSettingsAccordion('accFamilyCode');
-      openModal('settingsModal');
-      setTimeout(() => el.familyCodeInput.focus(), 100);
+    // Ufak Oda Giriş Paneli (Dişli Simgesi)
+    el.openRoomModalBtn.addEventListener('click', () => {
+      el.quickRoomCodeInput.value = state.familyCode;
+      openModal('roomModal');
+      setTimeout(() => {
+        el.quickRoomCodeInput.focus();
+        el.quickRoomCodeInput.select();
+      }, 80);
     });
 
+    const submitQuickRoomCode = () => {
+      const code = el.quickRoomCodeInput.value.trim();
+      if (!code) {
+        showToast('Oda kodu boş olamaz.', 'error');
+        return;
+      }
+      connectToFamilyRoom(code);
+      showToast(`"${state.familyCode}" odasına bağlanıldı.`, 'success');
+      closeModal('roomModal');
+    };
+
+    el.saveQuickRoomCodeBtn.addEventListener('click', submitQuickRoomCode);
+    el.quickRoomCodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitQuickRoomCode();
+      }
+    });
+
+    // Veli Ayarları (Sadece Veli Modunda — Tüm akordiyonlar kapalı başlar)
     el.openSettingsBtn.addEventListener('click', () => {
+      if (state.role !== 'parent') return;
+      state.editingRoutineId = null;
       renderSettingsModalContent();
-      openSettingsAccordion('accSubjectsCatalog');
+      openSettingsAccordion(null);
       openModal('settingsModal');
     });
 
     el.manageRoutinesShortcutBtn.addEventListener('click', () => {
+      if (state.role !== 'parent') return;
+      state.editingRoutineId = null;
       renderSettingsModalContent();
       openSettingsAccordion('routineManagerCard');
       openModal('settingsModal');
